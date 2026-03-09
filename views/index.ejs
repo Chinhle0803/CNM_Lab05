@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Product Management</title>
+    <style>
+         :root {
+            --primary: #4f46e5;
+            --bg: #f3f4f6;
+            --text: #1f2937;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        
+        .btn-add {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-add:hover {
+            background: #4338ca;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f9fafb;
+            padding: 15px;
+            text-align: left;
+            color: #6b7280;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
+        }
+        
+        tr:hover {
+            background: #f9fafb;
+        }
+        
+        img {
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #059669;
+        }
+        
+        .actions a {
+            text-decoration: none;
+            color: #4f46e5;
+            font-size: 14px;
+            margin: 0 5px;
+        }
+        
+        .actions a:hover {
+            text-decoration: underline;
+        }
+        
+        .delete {
+            color: #ef4444 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Product Inventory</h1>
+            <a href="/add" class="btn btn-add">+ Add Product</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(p => { %>
+                    <tr>
+                        <td><code><%= p.id %></code></td>
+                        <td><img src="<%= p.image %>" width="60" height="60"></td>
+                        <td><strong><%= p.name %></strong></td>
+                        <td class="price">$
+                            <%= p.price %>
+                        </td>
+                        <td>
+                            <%= p.quantity %>
+                        </td>
+                        <td class="actions">
+                            <a href="/edit/<%= p.id %>">Edit</a>
+                            <a href="/delete/<%= p.id %>" class="delete" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
